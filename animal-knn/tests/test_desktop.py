@@ -76,7 +76,7 @@ def test_file_dialog_cancel_and_bad_image_clear_old_result(app, tmp_path):
     assert app.image is None and app.result is None
     assert "disabled" in app.classify_button.state()
     assert "JPG/PNG" in app.source_label.cget("text")
-    assert all(label.cget("text") == "—" for _, label in app.neighbor_widgets)
+    assert all(label.cget("text") == "-" for _, label in app.neighbor_widgets)
 
 
 def test_worker_keeps_event_loop_live_and_locks_source(app):

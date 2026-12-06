@@ -27,3 +27,4 @@ models/backbones/
 Thumbs.db
 desktop-startup.log
 
+/reports/sources/agent-reach-doctor.json

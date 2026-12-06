@@ -1,4 +1,4 @@
-// Run with the Codex bundled Node runtime. ARTIFACT_TOOL_PATH and PRESENTATION_SKILL_DIR can override the installed paths.
+// Point ARTIFACT_TOOL_PATH and PRESENTATION_SKILL_DIR to the installed slide-building tools.
 import fs from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
@@ -6,10 +6,12 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const workspaceDir=root;
-const runtime=process.env.CODEX_ARTIFACT_RUNTIME || 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies';
-process.env.RUNTIME_NODE_MODULES ||= `${runtime}/node/node_modules`;
-const SKILL_DIR=process.env.PRESENTATION_SKILL_DIR || 'C:/Users/MSI/.codex/plugins/cache/openai-primary-runtime/presentations/26.1123.11515/skills/presentations';
-const {Presentation,PresentationFile}=await import(pathToFileURL(process.env.ARTIFACT_TOOL_PATH || `${runtime}/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs`).href);
+const artifactToolPath = process.env.ARTIFACT_TOOL_PATH;
+const SKILL_DIR = process.env.PRESENTATION_SKILL_DIR;
+if (!artifactToolPath || !SKILL_DIR) {
+  throw new Error('Set ARTIFACT_TOOL_PATH and PRESENTATION_SKILL_DIR before building slides');
+}
+const {Presentation,PresentationFile}=await import(pathToFileURL(path.resolve(artifactToolPath)).href);
 const {finalizePresentation,applyPresentationChartFont}=await import(pathToFileURL(path.join(SKILL_DIR,'container_tools/artifact_tool_utils.mjs')).href);
 const d=JSON.parse(await fs.readFile(path.join(root,'reports/deck_data.json'),'utf8'));
 const build=path.join(workspaceDir,'.cache/slides');

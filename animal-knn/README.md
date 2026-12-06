@@ -21,7 +21,7 @@ powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1
 
 ## Làm việc qua GitHub
 
-Workspace hiện tại: `D:\Xu li anh va thi giac may tinh\BTL`. Có thể mở `run-desktop.bat` ở workspace hoặc trong thư mục `animal-knn` từ vị trí bất kỳ.
+Có thể mở `run-desktop.bat` ở workspace hoặc trong thư mục `animal-knn` từ vị trí bất kỳ.
 
 Nếu chuyển nguyên `.venv` sang đường dẫn khác, các lệnh `.exe` và activation có thể còn trỏ về đường dẫn cũ. Cách khuyến nghị trên máy mới là tạo lại môi trường bằng bootstrap. Trên cùng máy, có thể sửa môi trường đã chuyển bằng:
 

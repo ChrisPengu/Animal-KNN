@@ -70,7 +70,7 @@ class DesktopApp(tk.Tk):
         self.closing = False
         self.events = queue.Queue()
         self.photos = {}
-        self.title("Animal K-NN — Phân loại động vật")
+        self.title("Animal K-NN - Phân loại động vật")
         self.geometry("1240x840+60+30")
         self.minsize(1080, 760)
         self.configure(bg="white")
@@ -190,7 +190,7 @@ class DesktopApp(tk.Tk):
             box.grid(row=0, column=col, sticky="nw")
             image = ttk.Label(box)
             image.pack(anchor="w")
-            label = ttk.Label(box, text="—", style="Muted.TLabel", justify="left")
+            label = ttk.Label(box, text="-", style="Muted.TLabel", justify="left")
             label.pack(anchor="w", pady=(3, 0))
             self.neighbor_widgets.append((image, label))
 
@@ -244,7 +244,7 @@ class DesktopApp(tk.Tk):
                                      "Lần phân loại đầu cần thêm thời gian nạp mô hình.")
         for image, label in self.neighbor_widgets:
             image.configure(image="")
-            label.configure(text="—")
+            label.configure(text="-")
         self._draw_votes()
 
     def load_image(self, path):
@@ -364,7 +364,7 @@ class DesktopApp(tk.Tk):
             self.chart.create_rectangle(64, y, 64 + bar_width, y + 20, fill=PALE, outline="")
             if score:
                 self.chart.create_rectangle(64, y, 64 + bar_width * score, y + 20, fill=GREEN, outline="")
-            self.chart.create_text(width - 2, y + 10, anchor="e", text=f"{score:.3f}" if self.result else "—",
+            self.chart.create_text(width - 2, y + 10, anchor="e", text=f"{score:.3f}" if self.result else "-",
                                    fill=MUTED, font=("Segoe UI", 10))
 
     def _wrap_result(self, width):

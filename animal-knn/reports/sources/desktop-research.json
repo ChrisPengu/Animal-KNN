@@ -107,7 +107,7 @@
       "action": "read",
       "items": [
         {
-          "title": "GitHub - AlvaroVasquezAI/Animal_Image_Classification: An animal classification system developed using transfer learning with the ResNet50 convolutional neural network pre-trained on ImageNet. Designed to distinguish between three classes of animals—cats, dogs, and snakes—the system demonstrates a high accuracy of approximately 98.67% on a balanced dataset comprising 3,000 images.",
+          "title": "GitHub - AlvaroVasquezAI/Animal_Image_Classification: An animal classification system developed using transfer learning with the ResNet50 convolutional neural network pre-trained on ImageNet. Designed to distinguish between three classes of animals-cats, dogs, and snakes-the system demonstrates a high accuracy of approximately 98.67% on a balanced dataset comprising 3,000 images.",
           "url": "https://github.com/AlvaroVasquezAI/Animal_Image_Classification",
           "content_sha256": "831b80991bb8656828508efc68eb70818c79eb8d5dedd8697333eafebf84d9eb"
         }
@@ -159,7 +159,7 @@
       "action": "read",
       "items": [
         {
-          "title": "tkinter — Python interface to Tcl/Tk — Python 3.10.22 documentation",
+          "title": "tkinter - Python interface to Tcl/Tk - Python 3.10.22 documentation",
           "url": "https://docs.python.org/3.10/library/tkinter.html",
           "content_sha256": "a00fbf264734db7d2563bd5a3ddd915476fa9d958f966f9675c043e16d3ce49f"
         }
